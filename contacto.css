@@ -1,0 +1,207 @@
+/* ── Canvas fundo animado ── */
+
+/* ── Tudo por cima do canvas ── */
+.ct-outer {
+  position: relative; z-index: 1;
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+}
+
+/* ── Split: ocupa o espaço disponível ── */
+.ct-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Nav é fixed 80px — reservar espaço no topo */
+  margin-top: var(--nav-h);
+  min-height: calc(100svh - var(--nav-h));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+/* ── Coluna esquerda ── */
+.ct-left {
+  padding: 72px var(--pad);
+  border-right: 1px solid rgba(255,255,255,.06);
+  display: flex; flex-direction: column;
+  justify-content: center; gap: 0;
+}
+
+.ct-eyebrow {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 6px; text-transform: uppercase;
+  color: rgba(255,255,255,.48);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.ct-eyebrow::before {
+  content: '';
+  width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg,#1e9bff,#ff6010);
+  box-shadow: 0 0 8px rgba(255,96,16,.4);
+}
+
+.ct-h1 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: .86; letter-spacing: -1px; color: #fff;
+  margin-bottom: 56px;
+}
+.ct-h1 em {
+  font-style: normal; display: block;
+  background: linear-gradient(100deg,#ff6010,#1e9bff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ct-info-list { display: flex; flex-direction: column; gap: 22px; margin-bottom: 40px; }
+.ct-info-item { display: flex; flex-direction: column; gap: 3px; }
+.ct-info-lbl {
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 5px; text-transform: uppercase;
+  color: rgba(255,255,255,.50);
+}
+.ct-info-val {
+  font-size: 15px; font-weight: 400;
+  color: rgba(255,255,255,.65);
+  text-decoration: none; transition: color .22s;
+}
+a.ct-info-val:hover { color: #fff; }
+
+.ct-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 8px; background: rgba(255,255,255,.025);
+  width: fit-content;
+}
+.ct-badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #44d7ff; flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(68,215,255,.5);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+.ct-badge-txt { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.4); line-height: 1.4; }
+.ct-badge-txt strong { color: rgba(255,255,255,.72); font-weight: 600; }
+
+/* ── Coluna direita ── */
+.ct-right {
+  padding: 72px var(--pad);
+  display: flex; flex-direction: column;
+  justify-content: center;
+}
+
+/* Banner de contexto (projeto/pack) */
+.ct-ctx {
+  display: none;
+  padding: 12px 15px;
+  border: 1px solid rgba(30,155,255,.2);
+  border-radius: 8px; background: rgba(30,155,255,.06);
+  font-size: 13px; font-weight: 300;
+  color: rgba(255,255,255,.5); line-height: 1.5;
+  margin-bottom: 28px;
+}
+.ct-ctx.vis { display: block; }
+.ct-ctx strong { color: rgba(255,255,255,.82); font-weight: 600; }
+
+.ct-form-title {
+  font-family: 'Instrument Serif', serif, Georgia, serif;
+  font-weight: 700; font-style: italic;
+  color: #fff; line-height: 1.1; margin-bottom: 36px;
+}
+
+/* Campos */
+.f-field { margin-bottom: 24px; }
+.f-lbl {
+  display: block; margin-bottom: 7px;
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 5px; text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+}
+.f-inp, .f-sel, .f-ta {
+  width: 100%;
+  background: transparent;
+  border: none; border-bottom: 1px solid rgba(255,255,255,.1);
+  color: #fff; outline: none;
+  padding: 10px 0;
+  font-size: 15px; font-weight: 300;
+  font-family: 'Inter Tight', sans-serif;
+  transition: border-color .3s;
+  -webkit-appearance: none; border-radius: 0;
+}
+.f-inp:focus, .f-sel:focus, .f-ta:focus {
+  border-bottom-color: rgba(30,155,255,.5);
+  outline: 1.5px solid rgba(30,155,255,.55);
+  outline-offset: 3px;
+}
+.f-inp::placeholder, .f-ta::placeholder { color: rgba(255,255,255,.15); }
+.f-ta { min-height: 100px; resize: vertical; }
+.f-sel { cursor: pointer; }
+.f-sel option { background: #0e0e14; color: #fff; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+.f-submit {
+  width: 100%; margin-top: 28px;
+  padding: 17px; border: none; border-radius: 100px;
+  background: #fff; color: #07070a;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 5px; text-transform: uppercase;
+  font-family: 'Inter Tight', sans-serif;
+  cursor: pointer; transition: all .3s;
+}
+.f-submit:hover { background: rgba(255,255,255,.88); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,255,255,.1); }
+.f-submit:disabled { opacity: .45; transform: none; cursor: default; }
+
+/* Sucesso */
+.ct-ok {
+  display: none; flex-direction: column;
+  align-items: center; gap: 14px;
+  padding: 48px 0; text-align: center;
+}
+.ct-ok.vis { display: flex; }
+.ct-ok-ring {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid rgba(68,215,255,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #44d7ff;
+}
+.ct-ok-ttl {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 32px; letter-spacing: 1px; color: #fff;
+}
+.ct-ok-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.55); }
+
+/* ── FAQ ── */
+.ct-faq {
+  position: relative; z-index: 1;
+  background: #06060a;
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 96px 0 112px;
+}
+.ct-faq-h2 {
+  font-family: 'Instrument Serif', serif, Georgia, serif;
+  font-weight: 700; font-style: italic;
+  font-size: clamp(36px, 4.5vw, 60px);
+  line-height: .9; color: #fff; margin: 10px 0 48px;
+}
+.ct-faq-h2 em {
+  font-style: normal;
+  background: linear-gradient(95deg,#ff6010,#1e9bff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Footer ── */
+.ct-footer { position: relative; z-index: 1; }
+
+/* ── Responsivo ── */
+@media (max-width: 860px) {
+  .ct-split { grid-template-columns: 1fr; min-height: auto; }
+  .ct-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    padding: 52px var(--pad);
+  }
+  .ct-right { padding: 52px var(--pad); }
+  .f-row { grid-template-columns: 1fr; }
+}

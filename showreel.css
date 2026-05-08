@@ -1,0 +1,97 @@
+/* ══════════════════════════════
+   SHOWREEL — nav pill + lightbox
+   (loaded on every page)
+══════════════════════════════ */
+
+/* ── Nav pill ── */
+.nav-showreel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,.52);
+  border: 1px solid rgba(255,255,255,.11);
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,.03);
+  cursor: pointer;
+  transition: color .25s, border-color .25s, background .25s;
+  white-space: nowrap;
+}
+.nav-showreel-btn:hover {
+  color: rgba(255,255,255,.88);
+  border-color: rgba(255,96,16,.38);
+  background: rgba(255,96,16,.06);
+}
+.nav-showreel-icon {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6010, #1e9bff);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nav-showreel-icon svg {
+  width: 6px; height: 6px;
+  fill: #fff;
+  margin-left: 1px;
+}
+
+/* ── Lightbox backdrop ── */
+.sr-lb {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.sr-lb.open {
+  opacity: 1; pointer-events: auto;
+}
+
+/* ── Lightbox inner ── */
+.sr-lb-inner {
+  position: relative;
+  width: min(92vw, 960px);
+}
+
+/* ── Player ── */
+.sr-lb-player {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0,0,0,.8);
+}
+.sr-lb-player iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+
+/* ── Close button ── */
+.sr-lb-close {
+  position: absolute;
+  top: -44px; right: 0;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.55);
+  color: rgba(255,255,255,.65);
+  font-size: 20px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.sr-lb-close:hover {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+/* ── Hide pill on very small screens ── */
+@media (max-width: 600px) {
+  .nav-showreel-btn { display: none; }
+}
